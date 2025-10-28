@@ -1,0 +1,29 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: go-lang-docker
+build:
+  artifacts:
+    - image: godocker
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        manual:
+          - src: '**/*.go'
+            dest: /app
+  local:
+    push: false
+    useBuildkit: true
+manifests:
+  rawYaml:
+    - deployment.yaml
+deploy:
+  kubectl: {}
+portForward:
+  - resourceType: service
+    resourceName: godocker-service
+    namespace: default
+    port: 8080
+    localPort: 8080
+
+
